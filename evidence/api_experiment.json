@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-12T02:38:09Z",
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "scope": "HTTP local + SQLite BEGIN IMMEDIATE. No demuestra comportamiento de MySQL ni capacidad productiva.",
+  "results": [
+    {
+      "requests": 2,
+      "created_201": 1,
+      "conflict_409": 1,
+      "other": 0,
+      "stored": 1,
+      "p95_ms": 3.15
+    },
+    {
+      "requests": 10,
+      "created_201": 1,
+      "conflict_409": 9,
+      "other": 0,
+      "stored": 1,
+      "p95_ms": 26.25
+    },
+    {
+      "requests": 20,
+      "created_201": 1,
+      "conflict_409": 19,
+      "other": 0,
+      "stored": 1,
+      "p95_ms": 52.08
+    }
+  ]
+}
