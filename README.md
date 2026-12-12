@@ -46,11 +46,11 @@ Los datos se crean automáticamente en `01_Repositorio_y_Prototipo/data/clinic.d
 
 El proyecto incluye configuración para **GitHub Codespaces**: abre **Code → Codespaces → Create codespace on main**. Al iniciar el contenedor, se inicia el servidor y se reenvía el puerto 8000. Ábrelo desde **Ports → Open in Browser**.
 
-Para que el docente acceda sin iniciar un entorno propio, el propietario puede compartir la dirección del puerto mientras el Codespace siga activo; la disponibilidad y visibilidad dependen de la configuración de la cuenta. **El enlace del repositorio contiene la entrega, pero no es por sí mismo un servidor ejecutándose permanentemente.**
+El propietario puede compartir la dirección del puerto mientras el Codespace siga activo; la disponibilidad y visibilidad dependen de la configuración de la cuenta. **El enlace del repositorio contiene la entrega, pero no es por sí mismo un servidor ejecutándose permanentemente.**
 
 También se incluye [configuración Docker y guía de despliegue Python](01_Repositorio_y_Prototipo/DESPLIEGUE.md). GitHub Pages no ejecuta este backend.
 
-## Qué puede demostrar el docente
+## Guion de demostración
 
 1. Como **administrador**, registrar un paciente y asignarlo al profesional.
 2. Crear una cita entre 08:00 y 18:00. Repetir una franja ocupada para observar el conflicto.

@@ -16,7 +16,7 @@ Documento editable entregado por separado al autor.
 
 | --- | --- | --- | --- |
 
-| 11/12/2026 | 4.0 | Integración del informe, prototipo, pruebas y mockups | Pendiente de evaluación docente |
+| 11/12/2026 | 4.0 | Integración del informe, prototipo, pruebas y mockups | Pendiente de revisión |
 
 ## Historial de versiones
 
@@ -96,7 +96,7 @@ El trabajo es individual y corresponde a Jeremy Jeison Cruz Gallegos. El siguien
 
 | 11/12/2026 | Diseño de interfaces y navegación | mockups/ y sección 7.10 |
 
-| Pendiente | Evaluación académica y retroalimentación | Observaciones del docente |
+| Pendiente | Evaluación académica y retroalimentación | Observaciones de revisión |
 
 ## 4 Calificación del estudiante
 
@@ -104,11 +104,11 @@ El trabajo es individual y corresponde a Jeremy Jeison Cruz Gallegos. El siguien
 
 | --- | --- | --- |
 
-| Jeremy Jeison Cruz Gallegos | Análisis, diseño, implementación, pruebas y documentación | Pendiente de evaluación docente |
+| Jeremy Jeison Cruz Gallegos | Análisis, diseño, implementación, pruebas y documentación | Pendiente de revisión |
 
 ## 5 Evaluación del responsable del proyecto
 
-El mismo estudiante asume la responsabilidad del proyecto y de su desarrollo. La evaluación por pares no aplica en esta modalidad. No se asigna una nota o visto bueno sin evaluación docente.
+El mismo estudiante asume la responsabilidad del proyecto y de su desarrollo. La evaluación por pares no aplica en esta modalidad. La revisión y el visto bueno permanecen pendientes.
 
 ## 6 Estado del arte y fundamentos
 
@@ -485,4 +485,4 @@ La búsqueda FAISS y los modelos de embeddings no forman parte de las funciones 
 
 | Prototipo | Ejecutar servidor y demostrar los tres roles | app.py y 02_Informe_Tecnico/DEMO.md |
 
-La aceptación académica y las políticas reales de conservación y autorización corresponden a la revisión del docente y del responsable de la clínica. La entrega permite demostrar diseño y funciones sin atribuir resultados a componentes no implementados.
+La aceptación del proyecto y las políticas de conservación y autorización requieren revisión del responsable de la clínica. La entrega permite demostrar diseño y funciones sin atribuir resultados a componentes no implementados.

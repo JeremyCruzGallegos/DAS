@@ -19,7 +19,7 @@ Desde la raíz: `python app.py`. Abre http://127.0.0.1:8000.
 2. En **Code → Codespaces**, crea un Codespace sobre `main`.
 3. La configuración `.devcontainer` inicia el servidor y reenvía el puerto 8000.
 4. En **Ports**, abre el puerto 8000 en el navegador. Si el inicio automático no se ejecuta, usa `python app.py --host 0.0.0.0` en la terminal.
-5. Para una revisión compartida, el propietario puede cambiar la visibilidad del puerto y copiar el enlace generado. El profesor no instala el programa; la visibilidad y el acceso dependen de las políticas de la cuenta.
+5. Para una revisión compartida, el propietario puede cambiar la visibilidad del puerto y copiar el enlace generado. El acceso se realiza desde el navegador; la visibilidad y el acceso dependen de las políticas de la cuenta.
 6. Detén el Codespace al terminar. El servicio no está disponible mientras el entorno está detenido y no constituye alojamiento permanente. Su consumo depende del plan y cuotas de GitHub.
 
 No se ha creado un Codespace ni contratado un servicio como parte de la organización del repositorio.
