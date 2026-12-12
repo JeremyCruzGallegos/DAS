@@ -1,0 +1,9 @@
+.git
+**/__pycache__
+**/*.pyc
+**/*.db
+**/data
+**/copias
+02_Informe_Tecnico
+03_Pruebas_y_Experimentos
+04_Mockups

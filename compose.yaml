@@ -1,0 +1,10 @@
+services:
+  clinic:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - clinic_data:/data
+    restart: unless-stopped
+volumes:
+  clinic_data:

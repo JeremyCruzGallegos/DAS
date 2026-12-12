@@ -1,0 +1,7 @@
+{
+  "name": "Salud Emocional - Python",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "forwardPorts": [8000],
+  "portsAttributes": {"8000": {"label": "Prototipo Salud Emocional", "onAutoForward": "openBrowser"}},
+  "postStartCommand": "bash .devcontainer/start.sh"
+}

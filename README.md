@@ -1,10 +1,26 @@
-# Salud Emocional · DAS
+# Salud Emocional · Entrega final
 
-Prototipo funcional local y entregable académico de Diseño y Arquitectura de Software, UNSA 2026-B. Autor: Jeremy Jeison Cruz Gallegos.
+**Diseño y Arquitectura de Software · UNSA 2026-B**  
+**Estudiante:** Jeremy Jeison Cruz Gallegos
 
-## Ejecutar en tres pasos
+Prototipo funcional de una clínica psicológica con servidor Python, persistencia SQLite, acceso por roles, pacientes, citas, horarios, sesiones con revisiones y reportes. Este repositorio contiene los cuatro entregables solicitados.
 
-Requiere Python 3.10+ y Git. No necesita instalar paquetes Python, Angular, Node ni MySQL.
+## Los cuatro entregables
+
+| Entregable | Acceso directo |
+|---|---|
+| **1. Repositorio Git y código del prototipo** | [Código, servidor e interfaz](01_Repositorio_y_Prototipo/) · [Historial de cambios](https://github.com/JeremyCruzGallegos/DAS/commits/main) |
+| **2. Informe técnico completo** | **[Leer el informe en GitHub — formato Markdown](02_Informe_Tecnico/INFORME_TECNICO.md)** · [PDF](02_Informe_Tecnico/Informe_Tecnico_Final.pdf) · [Word editable](02_Informe_Tecnico/Informe_Tecnico_Final.docx) |
+| **3. Pruebas y experimentos** | [Guía y resultados](03_Pruebas_y_Experimentos/README.md) · [Registro de pruebas](03_Pruebas_y_Experimentos/evidence/tests.txt) · [Experimento sobre la API](03_Pruebas_y_Experimentos/evidence/api_experiment.json) |
+| **4. Mockups** | [Ver los siete mockups más abajo](#mockups-del-sistema) · [Archivos editables y navegación](04_Mockups/) |
+
+**El informe y las imágenes están dentro del repositorio. No es necesario acceder a Google Drive para revisarlos.**
+
+**Verificación actual:** 40 pruebas correctas y 70 enlaces locales comprobados antes de incorporar las referencias adicionales de versión.
+
+## Ejecutar el prototipo
+
+Requiere Python 3.10 o posterior. No necesita instalar paquetes con pip ni configurar MySQL.
 
 ```bash
 git clone https://github.com/JeremyCruzGallegos/DAS.git
@@ -12,11 +28,11 @@ cd DAS
 python app.py
 ```
 
-En Linux puede ser necesario `python3 app.py`; en Windows, `py -3 app.py`.
-Abre **http://127.0.0.1:8000** en Chrome, Edge o Firefox. Mantén abierta la consola.
+Abre **http://127.0.0.1:8000**. En Linux puede ser necesario `python3 app.py`; en Windows, `py -3 app.py`. Mantén abierta la consola.
+
 Si el puerto está ocupado: `python app.py --port 8001`.
 
-## Cuentas de demostración
+### Cuentas de demostración
 
 | Rol | Correo | Contraseña |
 |---|---|---|
@@ -24,61 +40,115 @@ Si el puerto está ocupado: `python app.py --port 8001`.
 | Psicólogo | psicologo@demo.test | PsicoDemo123! |
 | Paciente | paciente@demo.test | PacienteDemo123! |
 
-Solo contienen datos ficticios. Las cuentas se crean la primera vez; la persistencia queda en `data/clinic.db`, excluida de Git.
+Los datos se crean automáticamente en `01_Repositorio_y_Prototipo/data/clinic.db` y se mantienen entre reinicios. La base se excluye de Git. Utiliza exclusivamente datos ficticios.
 
-## Funciones implementadas
+### Revisión desde el navegador
 
-- Inicio y cierre de sesión, cookie HttpOnly y comprobación de permisos en servidor.
-- Administrador: registrar pacientes y asignarlos al profesional; consultar y gestionar citas; modificar horarios; reportes agregados.
-- Psicólogo: pacientes asignados, agenda propia, reprogramación, consulta de historia, registro y corrección de sesiones conservando versiones anteriores.
-- Paciente: consultar sus propias citas y registrar nuevas reservas.
-- SQLite real: transacciones, rechazo de reservas solapadas, control de versiones y auditoría sin contenido clínico.
-- Respaldo consistente mediante `python backup.py copias/demo.db`.
+El proyecto incluye configuración para **GitHub Codespaces**: abre **Code → Codespaces → Create codespace on main**. Al iniciar el contenedor, se inicia el servidor y se reenvía el puerto 8000. Ábrelo desde **Ports → Open in Browser**.
 
-## Los cuatro entregables
+Para que el docente acceda sin iniciar un entorno propio, el propietario puede compartir la dirección del puerto mientras el Codespace siga activo; la disponibilidad y visibilidad dependen de la configuración de la cuenta. **El enlace del repositorio contiene la entrega, pero no es por sí mismo un servidor ejecutándose permanentemente.**
 
-| Requisito | Evidencia |
-|---|---|
-| Repositorio Git | Este repositorio, historial y fuentes |
-| Informe técnico | [Informe completo en Markdown](docs/INFORME_TECNICO.md) y Word editable entregado por separado en la carpeta de Drive del autor |
-| Pruebas y experimentos | `tests/`, `experiments/`, `evidence/` |
-| Mockups | `mockups/index.html`, siete imágenes SVG editables y [modelo de navegación](docs/diagrams/AF05_navegacion.svg) |
+También se incluye [configuración Docker y guía de despliegue Python](01_Repositorio_y_Prototipo/DESPLIEGUE.md). GitHub Pages no ejecuta este backend.
 
-Los mockups son diseños de referencia, no capturas de ejecución. La interfaz real se sirve desde `web/index.html` y lee la API.
+## Qué puede demostrar el docente
 
-## Verificación reproducible
+1. Como **administrador**, registrar un paciente y asignarlo al profesional.
+2. Crear una cita entre 08:00 y 18:00. Repetir una franja ocupada para observar el conflicto.
+3. Reprogramar o cancelar una cita y consultar reportes por fecha y profesional.
+4. Como **psicólogo**, abrir un paciente asignado, registrar una sesión y corregirla con motivo. La versión anterior se conserva.
+5. Como **paciente**, consultar solo sus propias citas y registrar una reserva.
+6. Ejecutar las pruebas y contrastar la salida con las evidencias.
 
-Desde la raíz del repositorio:
+[Guion detallado de demostración y capturas](02_Informe_Tecnico/DEMO.md).
+
+## Pruebas y experimentos
 
 ```bash
-python -m unittest discover -s tests -v
-python experiments/run.py
-python experiments/api_concurrency.py
+python -m unittest discover -s 03_Pruebas_y_Experimentos/tests -v
+python 03_Pruebas_y_Experimentos/experiments/run.py
+python 03_Pruebas_y_Experimentos/experiments/api_concurrency.py
 ```
 
-La ejecución registrada incluye **38 pruebas correctas**: 16 de reglas en memoria y 22 de la API HTTP con SQLite. Los JSON de experimentos y el registro de consola se conservan en `evidence/`. El experimento HTTP comprueba 2, 10 y 20 peticiones simultáneas sobre una misma franja.
+La entrega inicial registró **38 pruebas correctas**: 16 del modelo de reglas y 22 de integración con la API real y SQLite. Las verificaciones del arranque y de configuración añadidas se describen en la [guía de pruebas](03_Pruebas_y_Experimentos/README.md).
 
-Las pruebas usan bases temporales y no modifican tus datos de demostración. `experiments/run.py` fuerza una condición de carrera con una barrera; no representa carga aleatoria de producción.
+En el experimento HTTP, con 2, 10 y 20 solicitudes simultáneas a una misma franja, se persistió una cita y las restantes recibieron conflicto. Los archivos JSON contienen las mediciones locales y su alcance. No son resultados de MySQL ni de un despliegue productivo.
 
-## Guion de demostración de cinco minutos
+La configuración de [GitHub Actions](.github/workflows/tests.yml) ejecuta las verificaciones a partir de una descarga limpia.
 
-1. Ingresa como administrador. En **Pacientes**, registra una ficha ficticia y asígnala a Andrea Salas.
-2. En **Citas**, reserva una franja dentro de 08:00–18:00. Intenta otra reserva que se solape: debe rechazarse.
-3. Cierra sesión e ingresa como psicólogo. Abre el paciente asignado, registra una sesión y corrígela con un motivo. La versión anterior permanece visible.
-4. Ingresa como paciente. Solo aparecerá su propia ficha y sus citas; no verá historias clínicas ni reportes administrativos.
-5. Ejecuta las pruebas y el experimento HTTP. Enseña la salida y los archivos de evidencia.
+## Mockups del sistema
 
-## Arquitectura objetivo y decisiones del prototipo
+Los siguientes diseños muestran las pantallas y navegación previstas. **Son mockups con datos ficticios, no capturas de una prueba de navegador.** La interfaz funcional se encuentra en `01_Repositorio_y_Prototipo/web/index.html` y debe abrirse mediante el servidor.
 
-| Aspecto | Objetivo documentado | Prototipo entregado |
+### M01 · Acceso por roles
+
+Formulario de ingreso para administrador, psicólogo y paciente.
+
+![M01 Acceso por roles](04_Mockups/screens/M01_acceso.png)
+
+[Editar SVG de acceso](04_Mockups/screens/M01_acceso.svg)
+
+### M02 · Resumen de atención
+
+Indicadores y próximas actividades dentro del ámbito del usuario.
+
+![M02 Resumen de atención](04_Mockups/screens/M02_resumen.png)
+
+[Editar SVG del resumen](04_Mockups/screens/M02_resumen.svg)
+
+### M03 · Agenda de citas
+
+Consulta y gestión de reservas según permisos.
+
+![M03 Agenda de citas](04_Mockups/screens/M03_citas.png)
+
+[Editar SVG de agenda](04_Mockups/screens/M03_citas.svg)
+
+### M04 · Gestión de pacientes
+
+Ficha administrativa y acceso a pacientes asignados.
+
+![M04 Gestión de pacientes](04_Mockups/screens/M04_pacientes.png)
+
+[Editar SVG de pacientes](04_Mockups/screens/M04_pacientes.svg)
+
+### M05 · Historia clínica y sesiones
+
+Consulta por psicólogo autorizado y correcciones con historial.
+
+![M05 Historia clínica y sesiones](04_Mockups/screens/M05_historia.png)
+
+[Editar SVG de historia clínica](04_Mockups/screens/M05_historia.svg)
+
+### M06 · Reportes administrativos
+
+Información agregada por fechas y profesional.
+
+![M06 Reportes administrativos](04_Mockups/screens/M06_reportes.png)
+
+[Editar SVG de reportes](04_Mockups/screens/M06_reportes.svg)
+
+### M07 · Reserva de cita
+
+Formulario de selección de paciente, profesional e intervalo.
+
+![M07 Reserva de cita](04_Mockups/screens/M07_reserva.png)
+
+[Editar SVG de reserva](04_Mockups/screens/M07_reserva.svg)
+
+### Modelo de navegación
+
+![Navegación por roles](02_Informe_Tecnico/diagrams/AF05_navegacion.png)
+
+[Diagrama editable](02_Informe_Tecnico/diagrams/AF05_navegacion.svg). Para explorar la maqueta sin servidor, descarga el repositorio y abre `04_Mockups/index.html`.
+
+## Alcance técnico
+
+| Aspecto | Arquitectura objetivo | Prototipo funcional |
 |---|---|---|
-| Presentación | Angular/TypeScript | HTML/CSS/JavaScript sin compilación |
-| Backend | API monolítica modular | API Python con biblioteca estándar |
-| Datos | MySQL InnoDB | SQLite local con claves foráneas |
-| Concurrencia | Bloqueo por fila de psicólogo | `BEGIN IMMEDIATE`, serializa escritores de toda la BD |
-| Transporte | HTTPS, servidor y red privada | HTTP de loopback, solo 127.0.0.1 |
-| Historial | Entidades clínicas relacionadas | Vista de ficha de paciente, sesiones y revisiones |
+| Presentación | Angular/TypeScript | HTML/CSS/JavaScript |
+| Servidor | API monolítica modular | Python con biblioteca estándar |
+| Datos | MySQL InnoDB | SQLite persistente |
+| Concurrencia | Bloqueo por fila de psicólogo | Transacción `BEGIN IMMEDIATE` |
+| Transporte | HTTPS y red privada | HTTP local; proxy HTTPS al desplegar |
 
-Este prototipo permite demostrar funciones y reglas; no certifica MySQL, Angular, alta disponibilidad ni rendimiento productivo. No incluye gestión de nuevas cuentas por interfaz, diagnóstico clínico automatizado, búsqueda FAISS, recuperación de contraseña ni idempotencia HTTP completa. Las cuentas de demostración son conocidas y el servidor debe usarse localmente con datos ficticios. No almacenes historias reales en este prototipo.
-
-La interfaz está diseñada para escritorio. La inspección automatizada disponible valida sintaxis JavaScript y API; la prueba de navegación en un navegador gráfico queda indicada en `docs/DEMO.md`.
+[Alcance y limitaciones](02_Informe_Tecnico/LIMITACIONES.md). No se implementan aún alta de cuentas por interfaz, recuperación de contraseña, CRUD de diagnósticos, búsqueda FAISS ni idempotencia HTTP completa. Las cuentas conocidas son de demostración.

@@ -1,4 +1,4 @@
-name: Pruebas del prototipo arquitectónico
+name: Verificación de entrega final
 on: [push, pull_request]
 jobs:
   test:
@@ -8,6 +8,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests -v
-      - run: python experiments/run.py
-      - run: python experiments/api_concurrency.py
+      - run: python -m unittest discover -s 03_Pruebas_y_Experimentos/tests -v
+      - run: python 03_Pruebas_y_Experimentos/experiments/run.py
+      - run: python 03_Pruebas_y_Experimentos/experiments/api_concurrency.py
+      - run: python 03_Pruebas_y_Experimentos/check_links.py
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t salud-emocional .
+      - run: docker run -d --name clinic-check -p 127.0.0.1:8000:8000 salud-emocional
+      - name: Comprobar salud del contenedor
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/api/health; then exit 0; fi
+            sleep 1
+          done
+          docker logs clinic-check
+          exit 1

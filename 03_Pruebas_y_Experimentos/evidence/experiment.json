@@ -1,0 +1,56 @@
+{
+  "scope": "Modelo Python en memoria; no valida MySQL, API, TLS ni carga productiva. Barrera deliberada para forzar la carrera.",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "utc": "2026-12-12T04:17:41Z",
+  "results": [
+    {
+      "requests": 2,
+      "mode": "unsafe",
+      "accepted": 2,
+      "conflicts": 0,
+      "extra_reservations": 1,
+      "p95_ms": 0.017
+    },
+    {
+      "requests": 2,
+      "mode": "synchronized",
+      "accepted": 1,
+      "conflicts": 1,
+      "extra_reservations": 0,
+      "p95_ms": 0.022
+    },
+    {
+      "requests": 10,
+      "mode": "unsafe",
+      "accepted": 10,
+      "conflicts": 0,
+      "extra_reservations": 9,
+      "p95_ms": 1.61
+    },
+    {
+      "requests": 10,
+      "mode": "synchronized",
+      "accepted": 1,
+      "conflicts": 9,
+      "extra_reservations": 0,
+      "p95_ms": 1.339
+    },
+    {
+      "requests": 20,
+      "mode": "unsafe",
+      "accepted": 20,
+      "conflicts": 0,
+      "extra_reservations": 19,
+      "p95_ms": 4.397
+    },
+    {
+      "requests": 20,
+      "mode": "synchronized",
+      "accepted": 1,
+      "conflicts": 19,
+      "extra_reservations": 0,
+      "p95_ms": 2.974
+    }
+  ]
+}

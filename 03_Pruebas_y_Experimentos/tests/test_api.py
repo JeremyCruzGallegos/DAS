@@ -1,3 +1,6 @@
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"01_Repositorio_y_Prototipo"))
 import unittest,tempfile,threading,json,sqlite3,urllib.request,urllib.error,http.cookiejar,os
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -23,6 +26,7 @@ class ApiTests(unittest.TestCase):
     def login(self,name,password):
         c=self.client();status,_=self.call(c,'login','POST',{'email':name+'@demo.test','password':password});self.assertEqual(status,200);return c
     def reserve(self,client=None,**kw):return self.call(client or self.admin,'appointments','POST',dict(patient_id=1,psychologist_id=2,start='2026-12-14T09:00',end='2026-12-14T09:45',**kw))
+    def test_api_00_health(self):self.assertEqual(self.call(self.client(),'health'),(200,{'status':'ok'}))
     def test_api_01_login_required(self):self.assertEqual(self.call(self.client(),'patients')[0],401)
     def test_api_02_bad_login(self):self.assertEqual(self.call(self.client(),'login','POST',{'email':'admin@demo.test','password':'wrong'})[0],401)
     def test_api_03_patient_creation(self):

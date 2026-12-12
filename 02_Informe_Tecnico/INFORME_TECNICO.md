@@ -1,5 +1,9 @@
 # Informe técnico final de Salud Emocional
 
+**Navegación de la entrega:** [volver al índice](../README.md) · [PDF](Informe_Tecnico_Final.pdf) · [Word editable](Informe_Tecnico_Final.docx).
+
+**Actualización de organización:** las mediciones y 38 pruebas de la versión académica 4.0 se conservan en [evidencia original](../03_Pruebas_y_Experimentos/evidence/entrega_v4/). Tras reorganizar el proyecto y añadir verificaciones de arranque, la suite actual pasa 40 pruebas; consultar el [registro actualizado](../03_Pruebas_y_Experimentos/evidence/tests.txt). El PDF y Word corresponden a la versión académica 4.0.
+
 Autor: Jeremy Jeison Cruz Gallegos. UNSA 2026-B. Versión 4.0. 11/12/2026.
 
 Repositorio: https://github.com/JeremyCruzGallegos/DAS
@@ -60,7 +64,7 @@ La arquitectura objetivo mantiene Angular y MySQL de los documentos previos. Par
 
 | Repositorio Git | https://github.com/JeremyCruzGallegos/DAS |
 
-| Informe técnico completo | Este documento y su versión Markdown en docs/INFORME_TECNICO.md |
+| Informe técnico completo | Este documento y su versión Markdown en 02_Informe_Tecnico/INFORME_TECNICO.md |
 
 | Pruebas y experimentos | 38 pruebas automatizadas; experimento de modelo y experimento HTTP; registros en evidence/ |
 
@@ -294,7 +298,7 @@ Se ejecutaron 38 pruebas automatizadas en Python 3.12.16 sobre Linux: 16 del mod
 
 | Respaldo | Copia, apertura de base restaurada e integrity_check=ok | Correcta |
 
-Comando de reproducción desde la raíz del repositorio: python -m unittest discover -s tests -v. La integración HTTP usa un servidor real en loopback y lee la persistencia SQLite. No se ha ejecutado automatización de navegador gráfico: se verificó la sintaxis JavaScript, y el guion manual para navegación y capturas se conserva en docs/DEMO.md. Las maquetas no se presentan como capturas de esa prueba manual.
+Comando de reproducción desde la raíz del repositorio: python -m unittest discover -s 03_Pruebas_y_Experimentos/tests -v. La integración HTTP usa un servidor real en loopback y lee la persistencia SQLite. No se ha ejecutado automatización de navegador gráfico: se verificó la sintaxis JavaScript, y el guion manual para navegación y capturas se conserva en 02_Informe_Tecnico/DEMO.md. Las maquetas no se presentan como capturas de esa prueba manual.
 
 ### 7.9 Experimentos y análisis de resultados
 
@@ -326,7 +330,7 @@ En los tres grupos se confirmó una sola cita y se rechazaron las demás por con
 
 Durante una ejecución inicial del experimento HTTP se observó un reinicio de conexión con una ráfaga de solicitudes. Se amplió a 64 la cola de solicitudes del servidor de demostración y se repitieron las 38 pruebas y los tres grupos del experimento. Los registros incluidos corresponden a la ejecución final verificada.
 
-Reproducción: python experiments/run.py y python experiments/api_concurrency.py. EX-03 consiste en la prueba de respaldo y restauración test_api_20_backup_restore: comprueba integridad y presencia de una reserva en la copia; no mide RTO ni RPO operacionales.
+Reproducción: python 03_Pruebas_y_Experimentos/experiments/run.py y python 03_Pruebas_y_Experimentos/experiments/api_concurrency.py. EX-03 consiste en la prueba de respaldo y restauración test_api_20_backup_restore: comprueba integridad y presencia de una reserva en la copia; no mide RTO ni RPO operacionales.
 
 ### 7.10 Modelo de navegación y mockups
 
@@ -352,29 +356,29 @@ Los diseños separan la navegación del administrador, psicólogo y paciente. El
 
 | M07 Reserva | Definir campos y recuperación ante conflicto | Formulario de paciente, profesional e intervalo |
 
-Los SVG son editables y las imágenes PNG facilitan su incorporación a la documentación. mockups/index.html permite explorar el diseño sin servidor; web/index.html corresponde a la aplicación funcional conectada a la API. Sus datos y valores pueden variar respecto de las maquetas. No se confunden las imágenes de diseño con evidencias de ejecución real.
+Los SVG son editables y las imágenes PNG facilitan su incorporación a la documentación. 04_Mockups/index.html permite explorar el diseño sin servidor; 01_Repositorio_y_Prototipo/web/index.html corresponde a la aplicación funcional conectada a la API. Sus datos y valores pueden variar respecto de las maquetas. No se confunden las imágenes de diseño con evidencias de ejecución real.
 
 ### Mockups de acceso y resumen
 
-![Mockup M01. Acceso](../mockups/screens/M01_acceso.svg)
+![Mockup M01. Acceso](../04_Mockups/screens/M01_acceso.svg)
 
-![Mockup M02. Resumen](../mockups/screens/M02_resumen.svg)
+![Mockup M02. Resumen](../04_Mockups/screens/M02_resumen.svg)
 
 ### Mockups de agenda y reserva
 
-![Mockup M03. Citas](../mockups/screens/M03_citas.svg)
+![Mockup M03. Citas](../04_Mockups/screens/M03_citas.svg)
 
-![Mockup M07. Reserva](../mockups/screens/M07_reserva.svg)
+![Mockup M07. Reserva](../04_Mockups/screens/M07_reserva.svg)
 
 ### Mockups de pacientes e historia clínica
 
-![Mockup M04. Pacientes](../mockups/screens/M04_pacientes.svg)
+![Mockup M04. Pacientes](../04_Mockups/screens/M04_pacientes.svg)
 
-![Mockup M05. Historia](../mockups/screens/M05_historia.svg)
+![Mockup M05. Historia](../04_Mockups/screens/M05_historia.svg)
 
 ### Mockup de reportes
 
-![Mockup M06. Reportes administrativos](../mockups/screens/M06_reportes.svg)
+![Mockup M06. Reportes administrativos](../04_Mockups/screens/M06_reportes.svg)
 
 ### 7.11 Repositorio e instrucciones de ejecución
 
@@ -392,7 +396,7 @@ Repositorio: https://github.com/JeremyCruzGallegos/DAS. La rama principal incluy
 
 | docs/ | Informe técnico Markdown, guion y limitaciones |
 
-| docs/diagrams/ | Diagramas propios PNG y SVG |
+| 02_Informe_Tecnico/diagrams/ | Diagramas propios PNG y SVG |
 
 | mockups/ | Diseños editables y navegación de referencia |
 
@@ -417,11 +421,11 @@ Requisitos: Python 3.10 o posterior y Git. No requiere instalar paquetes Python,
 
 | Paciente | paciente@demo.test | PacienteDemo123! |
 
-La base se crea automáticamente en data/clinic.db. Mantener la consola abierta mientras se usa la aplicación. Si el puerto está ocupado, ejecutar python app.py --port 8001. Para copia consistente: python backup.py copias/demo.db. El archivo de datos y las copias están excluidos de Git.
+La base se crea automáticamente en data/clinic.db. Mantener la consola abierta mientras se usa la aplicación. Si el puerto está ocupado, ejecutar python app.py --port 8001. Para copia consistente: python 01_Repositorio_y_Prototipo/backup.py copias/demo.db. El archivo de datos y las copias están excluidos de Git.
 
 ### 7.12 Guion de demostración
 
-Ingresar como administrador y registrar un paciente ficticio. Reservar una franja de atención y repetirla para observar el rechazo de conflicto. Ingresar como psicólogo, registrar una sesión y corregirla con motivo para mostrar la revisión anterior. Ingresar como paciente para comprobar el alcance de sus citas. Finalmente, ejecutar las pruebas y el experimento HTTP y mostrar los archivos de evidencia. El guion detallado para capturas se encuentra en docs/DEMO.md.
+Ingresar como administrador y registrar un paciente ficticio. Reservar una franja de atención y repetirla para observar el rechazo de conflicto. Ingresar como psicólogo, registrar una sesión y corregirla con motivo para mostrar la revisión anterior. Ingresar como paciente para comprobar el alcance de sus citas. Finalmente, ejecutar las pruebas y el experimento HTTP y mostrar los archivos de evidencia. El guion detallado para capturas se encuentra en 02_Informe_Tecnico/DEMO.md.
 
 ## 8 Conclusiones
 
@@ -471,14 +475,14 @@ La búsqueda FAISS y los modelos de embeddings no forman parte de las funciones 
 
 | Git | Abrir repositorio, inspeccionar fuentes e historial | JeremyCruzGallegos/DAS |
 
-| Informe | Revisar alcance, vistas, decisiones, resultados y limitaciones | Word en Drive y docs/INFORME_TECNICO.md |
+| Informe | Revisar alcance, vistas, decisiones, resultados y limitaciones | Word en Drive y 02_Informe_Tecnico/INFORME_TECNICO.md |
 
 | Pruebas | Ejecutar 38 casos y contrastar registros | tests/ y evidence/tests.txt |
 
 | Experimentos | Repetir grupos de 2, 10 y 20 solicitudes | experiments/ y evidence/*.json |
 
-| Mockups | Abrir navegación y editar SVG | mockups/index.html y mockups/screens/ |
+| Mockups | Abrir navegación y editar SVG | 04_Mockups/index.html y 04_Mockups/screens/ |
 
-| Prototipo | Ejecutar servidor y demostrar los tres roles | app.py y docs/DEMO.md |
+| Prototipo | Ejecutar servidor y demostrar los tres roles | app.py y 02_Informe_Tecnico/DEMO.md |
 
 La aceptación académica y las políticas reales de conservación y autorización corresponden a la revisión del docente y del responsable de la clínica. La entrega permite demostrar diseño y funciones sin atribuir resultados a componentes no implementados.

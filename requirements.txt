@@ -1,0 +1,2 @@
+# El prototipo usa exclusivamente la biblioteca estándar de Python.
+# No es necesario instalar paquetes con pip.

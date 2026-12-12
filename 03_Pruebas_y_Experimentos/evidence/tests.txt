@@ -1,0 +1,45 @@
+test_api_00_health (test_api.ApiTests.test_api_00_health) ... ok
+test_api_01_login_required (test_api.ApiTests.test_api_01_login_required) ... ok
+test_api_02_bad_login (test_api.ApiTests.test_api_02_bad_login) ... ok
+test_api_03_patient_creation (test_api.ApiTests.test_api_03_patient_creation) ... ok
+test_api_04_duplicate_patient (test_api.ApiTests.test_api_04_duplicate_patient) ... ok
+test_api_05_patient_cannot_create (test_api.ApiTests.test_api_05_patient_cannot_create) ... ok
+test_api_06_create_persist (test_api.ApiTests.test_api_06_create_persist) ... ok
+test_api_07_overlap (test_api.ApiTests.test_api_07_overlap) ... ok
+test_api_08_adjacent (test_api.ApiTests.test_api_08_adjacent) ... ok
+test_api_09_invalid_time (test_api.ApiTests.test_api_09_invalid_time) ... ok
+test_api_10_patient_scope (test_api.ApiTests.test_api_10_patient_scope) ... ok
+test_api_11_concurrent_20 (test_api.ApiTests.test_api_11_concurrent_20) ... ok
+test_api_12_admin_no_history (test_api.ApiTests.test_api_12_admin_no_history) ... ok
+test_api_13_patient_no_history (test_api.ApiTests.test_api_13_patient_no_history) ... ok
+test_api_14_clinical_revision (test_api.ApiTests.test_api_14_clinical_revision) ... ok
+test_api_15_stale_version (test_api.ApiTests.test_api_15_stale_version) ... ok
+test_api_16_no_delete (test_api.ApiTests.test_api_16_no_delete) ... ok
+test_api_17_reprogram_and_cancel (test_api.ApiTests.test_api_17_reprogram_and_cancel) ... ok
+test_api_18_report_scope (test_api.ApiTests.test_api_18_report_scope) ... ok
+test_api_19_schedule_conflict (test_api.ApiTests.test_api_19_schedule_conflict) ... ok
+test_api_20_backup_restore (test_api.ApiTests.test_api_20_backup_restore) ... ok
+test_api_21_logout (test_api.ApiTests.test_api_21_logout) ... ok
+test_api_22_patient_own_list (test_api.ApiTests.test_api_22_patient_own_list) ... ok
+test_root_launcher_and_host_port (test_boot.StartupTests.test_root_launcher_and_host_port) ... ok
+test_01_valid_reservation (test_clinic.ArchitectureTests.test_01_valid_reservation) ... ok
+test_02_invalid_interval (test_clinic.ArchitectureTests.test_02_invalid_interval) ... ok
+test_03_overlap (test_clinic.ArchitectureTests.test_03_overlap) ... ok
+test_04_adjacent_allowed (test_clinic.ArchitectureTests.test_04_adjacent_allowed) ... ok
+test_05_patient_scope (test_clinic.ArchitectureTests.test_05_patient_scope) ... ok
+test_06_psychologist_scope (test_clinic.ArchitectureTests.test_06_psychologist_scope) ... ok
+test_07_concurrent_same_slot (test_clinic.ArchitectureTests.test_07_concurrent_same_slot) ... ok
+test_08_idempotent (test_clinic.ArchitectureTests.test_08_idempotent) ... ok
+test_09_idempotent_payload_conflict (test_clinic.ArchitectureTests.test_09_idempotent_payload_conflict) ... ok
+test_10_admin_no_clinical_access (test_clinic.ArchitectureTests.test_10_admin_no_clinical_access) ... ok
+test_11_assigned_clinical_access (test_clinic.ArchitectureTests.test_11_assigned_clinical_access) ... ok
+test_12_unassigned_clinical_access (test_clinic.ArchitectureTests.test_12_unassigned_clinical_access) ... ok
+test_13_session_revision (test_clinic.ArchitectureTests.test_13_session_revision) ... ok
+test_14_stale_session (test_clinic.ArchitectureTests.test_14_stale_session) ... ok
+test_15_no_delete (test_clinic.ArchitectureTests.test_15_no_delete) ... ok
+test_16_blank_session (test_clinic.ArchitectureTests.test_16_blank_session) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 2.438s
+
+OK

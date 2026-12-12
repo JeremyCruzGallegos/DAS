@@ -3,7 +3,7 @@ import sys,tempfile,threading,json,time,urllib.request,urllib.error,http.cookiej
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from http.server import ThreadingHTTPServer
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]));import app
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"01_Repositorio_y_Prototipo"));import app
 
 def run():
  with tempfile.TemporaryDirectory() as tmp:
@@ -29,5 +29,5 @@ def run():
    times=sorted(t for _,t in results);row={'requests':n,'created_201':sum(s==201 for s,_ in results),'conflict_409':sum(s==409 for s,_ in results),'other':sum(s not in (201,409) for s,_ in results),'stored':stored,'p95_ms':round(times[max(0,int(.95*n)-1)],2)};rows.append(row)
    assert row['created_201']==1 and row['conflict_409']==n-1 and stored==1,row
   server.shutdown();server.server_close()
-  data={'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'environment':platform.platform(),'python':platform.python_version(),'scope':'HTTP local + SQLite BEGIN IMMEDIATE. No demuestra comportamiento de MySQL ni capacidad productiva.','results':rows};Path('evidence/api_experiment.json').write_text(json.dumps(data,indent=2,ensure_ascii=False));print(json.dumps(data,indent=2,ensure_ascii=False))
+  data={'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'environment':platform.platform(),'python':platform.python_version(),'scope':'HTTP local + SQLite BEGIN IMMEDIATE. No demuestra comportamiento de MySQL ni capacidad productiva.','results':rows};(Path(__file__).resolve().parents[1]/'evidence/api_experiment.json').write_text(json.dumps(data,indent=2,ensure_ascii=False));print(json.dumps(data,indent=2,ensure_ascii=False))
 if __name__=='__main__':run()
